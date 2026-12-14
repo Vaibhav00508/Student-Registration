@@ -311,3 +311,121 @@ footer {
         width: 100%;
     }
 }
+
+/* REGISTRANTS (ADMIN) PAGE */
+.page-wide {
+    max-width: 1200px;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-width: 380px;
+}
+
+.login-form .message {
+    margin: 0;
+}
+
+.list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.list-header .subtitle {
+    margin-bottom: 20px;
+}
+
+.list-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+a.secondary-btn {
+    display: inline-block;
+    text-decoration: none;
+}
+
+.link-btn {
+    color: #7045d6;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.link-btn:hover {
+    text-decoration: underline;
+}
+
+.empty-state {
+    color: #77718a;
+    padding: 30px 0 10px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+    border: 1px solid #ebe7f5;
+    border-radius: 12px;
+}
+
+.registrants {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.registrants th,
+.registrants td {
+    padding: 11px 14px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid #ebe7f5;
+}
+
+.registrants th {
+    background: #f8f6fe;
+    color: #77718a;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.registrants tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.registrants tbody tr:hover {
+    background: #fbfaff;
+}
+
+.registrants .num {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.registrants .strong {
+    font-weight: bold;
+}
+
+.registrants .address {
+    min-width: 180px;
+}
+
+.registrants .nowrap {
+    white-space: nowrap;
+}
+
+footer a {
+    color: #7045d6;
+    text-decoration: none;
+}
+
+.registrants .course {
+    min-width: 170px;
+}

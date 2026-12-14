@@ -57,7 +57,17 @@ To connect the online sites to a PostgreSQL database:
 3. Add it as an environment variable named `DATABASE_URL` in the Vercel project settings and in the Render service's **Environment** tab.
 4. Redeploy. Use the same `DATABASE_URL` on both so all registrations end up in one place.
 
-You can view the stored data in the database provider's table viewer or SQL editor:
+### Viewing registrants
+
+Open **`/registrations.php`** on the site (for example `http://localhost:8000/registrations.php`) to see every registered student in a table, with a **Download CSV** button.
+
+The page is password protected. Set an `ADMIN_PASSWORD` environment variable on Vercel and Render (and redeploy). Until it is set, the page stays locked. To try it locally:
+
+```bash
+ADMIN_PASSWORD=choose-a-password php -S localhost:8000
+```
+
+You can also view the stored data in the database provider's table viewer or SQL editor:
 
 ```sql
 SELECT * FROM registrations ORDER BY registered_at DESC;
@@ -70,6 +80,7 @@ student_registration_assignment/
 ├── index.php
 ├── submit.php
 ├── db.php
+├── registrations.php
 ├── README.md
 └── assets/
     ├── style.css

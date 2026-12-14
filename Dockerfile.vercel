@@ -8,6 +8,7 @@ WORKDIR /app/public
 COPY index.php .
 COPY submit.php .
 COPY db.php .
+COPY registrations.php .
 COPY assets ./assets
 COPY Caddyfile /etc/caddy/Caddyfile
 
