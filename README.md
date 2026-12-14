@@ -8,6 +8,7 @@ A responsive online student registration form built with **HTML, CSS, JavaScript
 - Required-field, email, phone-number and date validation in the browser and on the PHP server.
 - jQuery AJAX submits the form to `submit.php` without reloading the page.
 - PHP validates the submitted information and returns JSON.
+- Every registration is saved in an SQL database (PostgreSQL online, SQLite locally).
 - Submitted information is displayed in a formatted success panel.
 - User-entered values are inserted using jQuery `.text()` to avoid treating them as HTML.
 - Responsive layout for mobile and desktop screens.
@@ -40,12 +41,35 @@ Upload the complete folder contents to a PHP-enabled hosting provider (for examp
 
 After uploading, open the public URL supplied by your hosting provider and test a registration. Hosting setup, account creation and domain configuration depend on the provider and are not included in this ZIP.
 
+## Database
+
+Registrations are stored in a table named `registrations` (`db.php` creates it automatically on first use).
+
+| Where it runs | Database used |
+|---|---|
+| Locally (`php -S localhost:8000`) | SQLite file at `data/registrations.sqlite` (ignored by git) |
+| Online (Vercel / Render) | PostgreSQL, read from the `DATABASE_URL` environment variable |
+
+To connect the online sites to a PostgreSQL database:
+
+1. Create a free PostgreSQL database (for example Neon, from Vercel → **Storage** → **Create Database**, or directly at neon.com).
+2. Copy its connection string, which looks like `postgres://user:password@host/dbname?sslmode=require`.
+3. Add it as an environment variable named `DATABASE_URL` in the Vercel project settings and in the Render service's **Environment** tab.
+4. Redeploy. Use the same `DATABASE_URL` on both so all registrations end up in one place.
+
+You can view the stored data in the database provider's table viewer or SQL editor:
+
+```sql
+SELECT * FROM registrations ORDER BY registered_at DESC;
+```
+
 ## Project structure
 
 ```text
 student_registration_assignment/
 ├── index.php
 ├── submit.php
+├── db.php
 ├── README.md
 └── assets/
     ├── style.css
@@ -64,4 +88,4 @@ student_registration_assignment/
 
 ## Important note
 
-This is an academic demonstration. Submitted data is validated and displayed in the current browser session; it is **not stored in a database**. Add a database and appropriate privacy/security controls if persistent storage is required.
+This is an academic demonstration. Submitted data is validated, saved to the database and displayed in the browser. Add appropriate privacy and security controls before using it to collect real personal data.

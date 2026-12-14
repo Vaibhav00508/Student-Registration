@@ -1,4 +1,6 @@
 <?php
+require __DIR__ . '/db.php';
+
 header('Content-Type: application/json; charset=utf-8');
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -84,11 +86,44 @@ if (!empty($errors)) {
     exit;
 }
 
+// Save the registration in the database
+try {
+    $pdo = getDatabase();
+
+    $stmt = $pdo->prepare(
+        'INSERT INTO registrations (full_name, email, phone, dob, gender, course, address)
+         VALUES (:full_name, :email, :phone, :dob, :gender, :course, :address)'
+    );
+
+    $stmt->execute([
+        ':full_name' => $full_name,
+        ':email' => $email,
+        ':phone' => $phone,
+        ':dob' => $dob,
+        ':gender' => $gender,
+        ':course' => $course,
+        ':address' => $address,
+    ]);
+
+    $registration_id = (int)$pdo->lastInsertId();
+} catch (Throwable $e) {
+    error_log('Database error: ' . $e->getMessage());
+    http_response_code(500);
+
+    echo json_encode([
+        'success' => false,
+        'message' => 'Could not save your registration. Please try again later.'
+    ]);
+
+    exit;
+}
+
 // Successful response
 echo json_encode([
     'success' => true,
     'message' => 'Registration successful!',
     'data' => [
+        'Registration ID' => $registration_id,
         'Full name' => $full_name,
         'Email address' => $email,
         'Phone number' => $phone,
