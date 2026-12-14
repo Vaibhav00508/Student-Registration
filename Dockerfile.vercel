@@ -1,0 +1,12 @@
+
+FROM dunglas/frankenphp:1-php8.4-alpine
+
+WORKDIR /app/public
+
+COPY index.php .
+COPY submit.php .
+COPY assets ./assets
+
+EXPOSE 80
+COPY Caddyfile /etc/caddy/Caddyfile
+CMD ["frankenphp", "run", "--config", "/etc/caddy/Caddyfile"]
