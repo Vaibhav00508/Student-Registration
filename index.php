@@ -116,6 +116,7 @@
 
         <footer>
             Student Registration Portal · Web Programming Assignment
+            · <a href="registrations.php">View registrants (admin)</a>
         </footer>
 
     </main>
@@ -125,4 +126,3 @@
 
 </body>
 </html>
-f
